@@ -101,7 +101,7 @@ end
 
 -- Loading -----------------------------------------------------------
 local function runLoad(b)
-    local okHealth, health = pcall(httpget, "https://rochess-gateway-new.vercel.app/api/health")
+    local okHealth, health = pcall(httpget, "https://rochess-gateway-seven.vercel.app/api/health")
     if not okHealth or not health or (not health:find('"ok":true', 1, true) and not health:find('"gateway":"ready"', 1, true)) then
         log("Script currently down: Stockfish service unavailable")
         return
