@@ -1,8 +1,10 @@
 local CHESS_URL   = "https://raw.githubusercontent.com/youziwing/Chess-/refs/heads/main/Main.lua"
 local ROCHESS_URL = "https://raw.githubusercontent.com/youziwing/RoChessM/refs/heads/main/Main.lua"
+local CHESSBOX_URL = "https://raw.githubusercontent.com/youziwing/ChessBox/refs/heads/main/main.lua"
 
 local CHESS_IDS   = { 6222531507 }
 local ROCHESS_IDS = { 130878180532794 }
+local CHESSBOX_IDS = { 80635699394381 }
 
 if _G.__ChessLoaderStop then pcall(_G.__ChessLoaderStop) end
 
@@ -22,10 +24,10 @@ local C = {
     green   = Color3.fromRGB(46, 150, 98),
     greenHot= Color3.fromRGB(62, 175, 118),
 }
-local VK_1, VK_2, VK_CTRL = 0x31, 0x32, 0x11
+local VK_1, VK_2, VK_3, VK_CTRL = 0x31, 0x32, 0x33, 0x11
 
 -- Drawing helpers ---------------------------------------------------
-local PW, PH = 320, 186
+local PW, PH = 320, 238
 local originX, originY = 60, 140
 local z, elements = 0, {}
 
@@ -72,6 +74,7 @@ local function makeButton(y, name, url, ids, key, base, hot)
 end
 makeButton(76,  "Chess!",  CHESS_URL,   CHESS_IDS,   "1", C.blue,  C.blueHot)
 makeButton(128, "RoChess", ROCHESS_URL, ROCHESS_IDS, "2", C.green, C.greenHot)
+makeButton(180, "ChessBox", CHESSBOX_URL, CHESSBOX_IDS, "3", C.blue, C.blueHot)
 
 -- State -------------------------------------------------------------
 local selected, pending, busy, visible = nil, nil, false, true
@@ -166,7 +169,7 @@ end
 
 -- Main loop ---------------------------------------------------------
 local conn = RunService.Heartbeat:Connect(function()
-    local k1, k2, kc = pressed(VK_1), pressed(VK_2), pressed(VK_CTRL)
+    local k1, k2, k3, kc = pressed(VK_1), pressed(VK_2), pressed(VK_3), pressed(VK_CTRL)
 
     if pending then
         local b = pending; pending = nil
@@ -186,6 +189,7 @@ local conn = RunService.Heartbeat:Connect(function()
 
     if k1 then startLoad(buttons[1]) end
     if k2 then startLoad(buttons[2]) end
+    if k3 then startLoad(buttons[3]) end
 
     local mx, my = Mouse.X, Mouse.Y
     local down = ismouse1pressed() and isrbxactive()
